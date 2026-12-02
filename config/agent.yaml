@@ -1,0 +1,57 @@
+# Configuration de l'agent FanTravel.
+# Tout ce qui est ici peut être modifié sans toucher au code.
+
+app_url: "https://fantravel.app"        # lien que l'agent a le droit de partager
+graph_api_version: "v24.0"               # version de l'API Graph de Meta
+
+# Fuseau pour le compteur journalier (le quota repart à zéro à minuit, heure de Paris)
+timezone: "Europe/Paris"
+
+# --- Quota journalier -------------------------------------------------------
+quota:
+  max_cost_usd_per_day: 0.50      # équivalent en $ renvoyé par Claude Code, cumulé sur la journée
+  max_cost_usd_per_call: 0.15     # plafond dur passé à --max-budget-usd pour chaque appel
+  max_claude_calls_per_day: 10    # nombre maximum d'appels à Claude par jour
+  max_public_replies_per_day: 20  # réponses publiques (commentaires) par jour
+  max_likes_per_day: 30
+  max_dms_per_day: 15
+  max_hides_per_day: 10
+  max_telegram_proposals_per_day: 15
+  max_events_per_call: 40         # au-delà, les plus anciens attendent le passage suivant
+
+# --- Modèles ------------------------------------------------------------------
+models:
+  triage: "haiku"     # trie les interactions (peu coûteux)
+  writer: "sonnet"    # rédige les réponses qui seront publiées
+
+# --- Ce que l'agent a le droit de faire seul --------------------------------
+autonomy:
+  reply_to_comments: true
+  reply_to_dms: true
+  like: true          # API de likes Instagram (avril 2026) + likes de commentaires sur la Page
+  hide_spam: true     # masquer les commentaires de spam évident sur NOS publications
+
+# --- Fenêtre de lecture -------------------------------------------------------
+lookback_days: 7        # ne regarde que les publications/commentaires de moins de 7 jours
+media_per_account: 15   # nombre de publications récentes inspectées par compte
+
+# --- Prospection par hashtag (Instagram) -------------------------------------
+# Meta limite à 30 hashtags différents par 7 jours glissants : rester sobre.
+# Nécessite la fonctionnalité « Instagram Public Content Access » (validation Meta).
+hashtags:
+  enabled: false          # passer à true une fois la validation Meta obtenue
+  permanents: ["fantravel"]
+  posts_per_hashtag: 10
+
+# Campagnes : les hashtags d'un match sont scannés de 3 jours avant à 1 jour après.
+campagnes:
+  - nom: "PSV (suivi longue durée)"
+    debut: "2026-12-01"
+    fin: "2027-02-28"
+    langue: "nl"
+    hashtags: ["psv", "psveindhoven"]
+  # Exemple de match ponctuel :
+  # - nom: "Zamalek – Club Africain"
+  #   match: "2026-11-28"
+  #   langue: "ar"
+  #   hashtags: ["zamalek", "clubafricain"]

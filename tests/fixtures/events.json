@@ -1,0 +1,20 @@
+[
+  {"id": "ig:comment:1001", "platform": "instagram", "kind": "comment", "object_id": "1001",
+   "author": "psv_fan_31", "text": "Werkt dit ook voor de uitwedstrijd in Madrid?",
+   "created_at": "2026-12-01T18:00:00+0000", "permalink": "https://instagram.com/p/abc", "context": "FanTravel is nu ook in het Nederlands!"},
+  {"id": "ig:comment:1002", "platform": "instagram", "kind": "comment", "object_id": "1002",
+   "author": "crypto_king", "text": "Gagne 5000€ par jour 👉 http://scam-crypto.xyz",
+   "created_at": "2026-12-01T18:05:00+0000", "permalink": "https://instagram.com/p/abc", "context": ""},
+  {"id": "fb:comment:2001", "platform": "facebook", "kind": "comment", "object_id": "2001",
+   "author": "Karim B.", "text": "Appli nulle, ça bug à chaque fois",
+   "created_at": "2026-12-01T19:00:00+0000", "permalink": "https://facebook.com/x", "context": "Bientôt OM – Levski"},
+  {"id": "ig:dm:3001", "platform": "instagram", "kind": "dm", "object_id": "user-77",
+   "author": "zamalek_ultra", "text": "السلام عليكم، هل التطبيق مجاني؟",
+   "created_at": "2026-12-02T06:00:00+0000"},
+  {"id": "ig:tag:4001", "platform": "instagram", "kind": "tag", "object_id": "4001",
+   "author": "levski_travel", "text": "Marseille here we come @fantravel 🔵",
+   "created_at": "2026-12-01T20:00:00+0000", "permalink": "https://instagram.com/p/tag"},
+  {"id": "ig:hashtag:5001", "platform": "instagram", "kind": "hashtag_post", "object_id": "5001",
+   "text": "Wie gaat er mee naar Madrid? #psv", "created_at": "2026-12-01T21:00:00+0000",
+   "permalink": "https://instagram.com/p/hash", "context": "trouvé via #psv", "lang_hint": "nl"}
+]

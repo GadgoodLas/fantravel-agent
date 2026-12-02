@@ -1,0 +1,76 @@
+name: Agent FanTravel
+
+on:
+  schedule:
+    # Horaires en UTC (Paris = UTC+1 en hiver, UTC+2 en été).
+    # Passage complet (avec Claude) : ~8h, 12h, 17h, 21h heure de Paris en hiver.
+    - cron: "23 7,11,16,20 * * *"
+    # Relevé des validations Telegram seulement (sans Claude) : toutes les 2 heures.
+    - cron: "47 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = passage complet, approvals = validations Telegram seulement"
+        type: choice
+        options: [full, approvals]
+        default: full
+      dry_run:
+        description: "Simulation : n'agit ni sur Meta ni sur Telegram"
+        type: boolean
+        default: true
+
+# Un seul passage à la fois : pas de double réponse.
+concurrency:
+  group: fantravel-agent
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Choisir le mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "47 */2 * * *" ]; then
+            echo "mode=approvals" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dépendances Python
+        run: pip install -r requirements.txt
+
+      - name: Installer Claude Code
+        if: steps.mode.outputs.mode == 'full'
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Lancer l'agent
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          ARGS="--mode ${{ steps.mode.outputs.mode }}"
+          if [ "${{ steps.mode.outputs.dry }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python -m agent.main $ARGS
