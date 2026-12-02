@@ -261,6 +261,11 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config()
     if args.dry_run:
         cfg.dry_run = True
+    if not cfg.mock and not cfg.secrets.meta_token:
+        msg = "Secrets Meta non configurés : agent en attente (voir README, étape 5)."
+        log.warning(msg)
+        write_summary([msg])
+        return 0
     agent = Agent(cfg)
     try:
         agent.run(args.mode)
