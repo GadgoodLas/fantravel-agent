@@ -78,9 +78,12 @@ class SupabaseStore:
 
     def __init__(self, url: str, key: str):
         self.base = url.rstrip("/") + "/rest/v1"
-        self.http = httpx.Client(timeout=20, headers={
-            "apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
-        })
+        headers = {"apikey": key, "Content-Type": "application/json"}
+        if key.startswith("eyJ"):
+            # Ancienne clé service_role (JWT) : aussi dans Authorization.
+            # Les nouvelles clés secrètes (sb_secret_...) ne vont QUE dans apikey.
+            headers["Authorization"] = f"Bearer {key}"
+        self.http = httpx.Client(timeout=20, headers=headers)
 
     def _req(self, method: str, table: str, params=None, body=None, prefer: str | None = None):
         headers = {"Prefer": prefer} if prefer else {}

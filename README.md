@@ -51,8 +51,11 @@ Compte environ 1 heure. Les étapes 1 à 3 donnent les secrets à coller à l'é
 ### 1. Supabase (5 min)
 
 1. Ouvre ton projet Supabase → **SQL Editor** → colle le contenu de `supabase/schema.sql` → **Run**.
-2. **Project Settings → API** : note l'**URL du projet** et la clé **service_role**
-   (secrète, à ne jamais mettre dans l'app).
+2. **Project Settings → API Keys** : section **Secret keys**, copie la clé `sb_secret_...`
+   (à ne jamais mettre dans l'app). L'ancienne clé `service_role` (onglet *Legacy API Keys*)
+   marche aussi, mais Supabase l'abandonne fin 2026.
+3. L'**URL du projet** (`https://xxxx.supabase.co`) est dans **Project Settings → Data API**,
+   ou sur la page d'accueil du projet (bouton **Connect**).
 
 ### 2. Bot Telegram (5 min)
 
@@ -128,7 +131,7 @@ Dépôt → **Settings → Secrets and variables → Actions → New repository 
 | `TELEGRAM_BOT_TOKEN` | étape 2 |
 | `TELEGRAM_CHAT_ID` | étape 2 |
 | `SUPABASE_URL` | étape 1 |
-| `SUPABASE_SERVICE_KEY` | étape 1 (clé service_role) |
+| `SUPABASE_SERVICE_KEY` | étape 1 (clé secrète `sb_secret_...`) |
 
 ### 6. Premier passage en simulation
 
